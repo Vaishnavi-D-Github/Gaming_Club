@@ -1,0 +1,60 @@
+Base URL: http://localhost:8080
+API End Points: /games
+------------------------------------------------------------------------
+1> POST /games -> (Create Games)
+Request body:{
+                "name": "Twisted Rollercoaster",
+                "desc": "Fun ride stretches around 500 metres and has 2 giant loops and it is allowed for only adults above 15 years."
+                "price": 50.00
+            }
+
+Response Body:201(status code for created status)
+            {
+                "_id": "abcd001",
+                "name": "Twisted Rollercoaster",
+                "desc": "Fun ride stretches around 500 metres and has 2 giant loops and it is allowed for only adults above 15 years."
+                "price": 50.00 
+            }
+
+------------------------------------------------------------------------
+2> GET /games -> (Get all the games)
+Response body: 200 (status code :fetch is ok)
+            [{
+                "_id": "abcd001",
+                "name": "Twisted Rollercoaster",
+                "desc": "Fun ride stretches around 500 metres and has 2 giant loops and it is allowed for only adults above 15 years."
+                "price": 50.00
+            },
+            ........
+            ]
+------------------------------------------------------------------------
+3> GET /games/abcd001 -> (Get each game)
+Response body: 200 (status code: fetch is ok)
+            {
+                "_id": "abcd001",
+                "name": "Twisted Rollercoaster",
+                "desc": "Fun ride stretches around 500 metres and has 2 giant loops and it is allowed for only adults above 15 years."
+                "price": 50.00
+            }
+------------------------------------------------------------------------
+4> PUT /games/abcd001 -> (Update each game)
+Response body: {
+                "_id": "abcd001",
+                "name": "Twisted Rollercoaster",
+                "desc": "Fun ride stretches around 500 metres and has 2 giant loops and it is allowed for only adults above 15 years."
+                "price": 50.00
+                }
+Request Body: 200(status code for updated successfully)
+                {
+                "_id": "abcd001",
+                "name": "Twisted Rollercoaster",
+                "desc": "Fun ride stretches around 500 metres and has 2 giant loops and it is allowed for only adults above 15 years."
+                "price": 1000.00
+                }
+------------------------------------------------------------------------
+5> DELETE /games/abcd001 -> (Delete game by id)
+Response Body:200 (status code :deleted successfully)
+				{
+					"message" : " Deleted successfully"
+				}
+------------------------------------------------------------------------
