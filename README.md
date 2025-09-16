@@ -1,1 +1,1 @@
-Gamimg App
+Gaming App
