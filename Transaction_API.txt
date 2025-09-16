@@ -1,0 +1,72 @@
+Base URL : http://localhost:8080
+
+API End Points: /transactions
+=================================
+1> POST /transactions -> (Create transactions)
+Request body:{
+					"member_id": "memb001",
+					"game_id" : "abcd001",
+					"amount": 50.0,
+			
+			 }
+				
+Response Body:201(status code for created status)
+				{
+                    "_id": "trans001"
+					"member_id": "memb001",
+					"game_id" : "abcd001",
+					"amount": 50.0,
+                    "dateTime": 
+				}
+				
+----------------------------------------------------------------------------				
+2> GET /transactions -> (get all transactions)	
+				
+Response Body:200 (status code :fetch is ok)
+				[{
+					"_id": "trans001"
+					"member_id": "memb001",
+					"game_id" : "abcd001",
+					"amount": 50.0,
+                    "dateTime": 
+				},
+                
+					.......
+				
+				]
+------------------------------------------------------------------------------
+3> GET /transactions/memb001      -> (get transactions by id)	
+
+Response Body:200 (status code :fetch is ok)
+				{ 
+                    "_id": "trans001"
+					"member_id": "memb001",
+					"game_id" : "abcd001",
+					"amount": 50.0,
+                    "dateTime": 
+				}
+---------------------------------------------------------------------------			
+
+4> PUT /transactions/memb001 -> (Update transactions)
+Request body:{
+				    "_id" : "memb001",
+					"name": "Vaishnavi ",
+					"ph_no": "8880056045",
+                    "balance":5000.0
+			 }
+				
+Response Body: 200(status code for updated successfully)
+			{
+				    "_id" : "memb001",
+					"name": "Vaishnavi ",
+					"ph_no": "8880056045",
+                    "balance":10000.0
+			}
+-------------------------------------------------------------------------
+5> DELETE /transactions/memb001      -> (delete transactions by id)	
+
+Response Body:200 (status code :deleted successfully)
+				{
+					"message" : " Deleted successfully"
+				}			
+--------------------------------------------------------------------------
